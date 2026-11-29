@@ -1,0 +1,10 @@
+.env
+.tools/
+**/.vs/
+**/bin/
+**/obj/
+**/*.user
+**/node_modules/
+**/.next/
+**/out/
+.idea/

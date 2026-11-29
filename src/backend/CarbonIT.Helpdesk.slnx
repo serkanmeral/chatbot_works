@@ -1,0 +1,26 @@
+<Solution>
+  <Folder Name="/Api.Tests/">
+    <Project Path="Api.Tests/CarbonIT.Helpdesk.Api.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Api/">
+    <Project Path="Api/CarbonIT.Helpdesk.Api.csproj" />
+  </Folder>
+  <Folder Name="/Application.Tests/">
+    <Project Path="Application.Tests/CarbonIT.Helpdesk.Application.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Application/">
+    <Project Path="Application/CarbonIT.Helpdesk.Application.csproj" />
+  </Folder>
+  <Folder Name="/Domain.Tests/">
+    <Project Path="Domain.Tests/CarbonIT.Helpdesk.Domain.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Domain/">
+    <Project Path="Domain/CarbonIT.Helpdesk.Domain.csproj" />
+  </Folder>
+  <Folder Name="/Infrastructure/">
+    <Project Path="Infrastructure/CarbonIT.Helpdesk.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/Eval/">
+    <Project Path="../eval/CarbonIT.Helpdesk.Eval.csproj" />
+  </Folder>
+</Solution>

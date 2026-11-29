@@ -1,0 +1,61 @@
+name: chatbot
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: helpdesk
+      POSTGRES_PASSWORD: helpdesk
+      POSTGRES_DB: helpdesk
+    volumes:
+      - chatbot_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U helpdesk -d helpdesk"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    ports:
+      - "15432:5432"
+
+  api:
+    build:
+      context: ../src/backend
+      dockerfile: Dockerfile
+    env_file:
+      - path: ../.env
+        required: false
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__Helpdesk: Host=postgres;Port=5432;Database=helpdesk;Username=helpdesk;Password=helpdesk
+      Database__MigrateOnStartup: "true"
+      Sources__Root: /sources
+      Sources__Registry: /sources/resources.md
+      Llm__KeyFile: /var/chatbot/secrets/llm-api-key
+    volumes:
+      - ../docs:/sources:ro
+      - chatbot_secrets:/var/chatbot/secrets
+    ports:
+      - "18080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  ui:
+    build:
+      context: ../src/ui
+      dockerfile: Dockerfile
+    environment:
+      API_BASE_URL: http://api:8080
+    ports:
+      - "13000:3000"
+    depends_on:
+      - api
+
+volumes:
+  chatbot_pg:
+    name: chatbot_pg
+  chatbot_docs:
+    name: chatbot_docs
+  chatbot_secrets:
+    name: chatbot_secrets
