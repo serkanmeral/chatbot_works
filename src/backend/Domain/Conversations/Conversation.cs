@@ -7,23 +7,35 @@ public sealed class Conversation
     private Conversation()
     {
         VisitorName = "";
+        Company = "";
+        Phone = "";
+        Email = "";
     }
 
     public Guid Id { get; private set; }
 
     public string VisitorName { get; private set; }
 
+    public string Company { get; private set; }
+
+    public string Phone { get; private set; }
+
+    public string Email { get; private set; }
+
     public DateTimeOffset OpenedAt { get; private set; }
 
     public IReadOnlyList<Question> Questions => _questions;
 
-    public static Conversation Open(string? name, DateTimeOffset openedAt)
+    public static Conversation Open(string? name, string? company, string? phone, string? email, DateTimeOffset openedAt)
     {
-        var visitor = Visitors.VisitorName.Create(name);
+        var visitor = Visitors.VisitorIdentity.Create(name, company, phone, email);
         return new Conversation
         {
             Id = Guid.NewGuid(),
-            VisitorName = visitor.Value,
+            VisitorName = visitor.Name,
+            Company = visitor.Company,
+            Phone = visitor.Phone,
+            Email = visitor.Email,
             OpenedAt = openedAt,
         };
     }

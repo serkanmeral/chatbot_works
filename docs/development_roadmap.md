@@ -8,11 +8,17 @@ Sıra yukarıdan aşağıdır. Bir fazın çıkış kriteri sağlanmadan sonraki
 
 ## Şu an
 
-29 Kasım 2026, akşam. D0–D7 kapandı. Yerel masa `http://localhost:13000` adresinde ayakta. Sohbet Claude `claude-sonnet-5-5` ile gidiyor; anahtar `.env` içinde ve API konteynerinde. Sohbet anahtarının yenilenmesi yine ileriye bırakıldı; mevcut anahtarla devam ediliyor. Masa herkese açık linktir. Giriş için ad yeterlidir. Davet adımı yoktur.
+30 Kasım 2026, sabah. AbtAppServer üzerinde yardım masası MonitraNG’den ayrı açıldı: `http://192.168.1.249:13080`. Ayrıntı `docs/server/abtappserver.md`. Aynı sabah indeks kuruldu: 36 parça, vektörler dolu, teşvik kartı onaylı. Alan adı ve TLS hâlâ bekliyor. Dört altın küme sapması da bekliyor.
 
-Beş kayıt indekslendi: `ankarabt` 4, `cagri-2026-01` 16, `carbonit` 6, `kosgeb-yesil-sanayi` 7, `tanitim` 3 parça. Toplam 36 parça. Her parçanın vektörü Voyage `voyage-4`, boyut 1024. Teşvik kartı 29 Kasım 2026 akşamı onaylandı. Oran, limit ve tarih artık bu karttan cevaplanır: destek oranı %70, üst limit 7.000.000 TL, ön başvuru 9 Aralık 2026 saat 23:59:59, proje başvurusu 31 Ocak 2027 saat 23:59:59. Kaynak metni değişip kart yenilenirse eski onay düşer; yeni sayı ayrıca onaylanır. Yönetim ekranına yenile düğmesi şimdilik eklenmez.
+29 Kasım 2026, gece kapanışı. D0–D7 kapandı. Yerel masa `http://localhost:13000` adresinde ayakta. API `http://localhost:18080`. Sohbet Claude `claude-sonnet-5-5` ile gidiyor; anahtar `.env` içinde ve API konteynerinde. Sohbet anahtarının yenilenmesi ileriye bırakıldı; mevcut anahtarla devam ediliyor. Masa herkese açık linktir. Giriş için ad soyad, firma, telefon ve e-posta gerekir. Davet adımı yoktur.
 
-Altın listenin dört satırı canlı indekste gözden geçirildi; sapmalar `test_roadmap.md` T4 altındadır. Aynı gece 42 soruluk canlı altın küme koştu: 38 geçti, 4 sapma `test_roadmap.md` içindeki canlı altın küme bölümünde ve `docs/eval/live-report.md` dosyasında. Hava sorusu sabit rette. “ISO 14064 nedir?” ve “CarbonIT hangi standartları kapsar?” kaynağı `carbonit`. Kurum sayfası ürün kapsamını cevaplamaz. Oran, tutar, kaç TL ve son gün soruları onaysız kartta sabit rette; çağrı metnindeki sayı yazılmaz. Başvuru adımları da destek oranı, üst limit ve takvim tarihini taşımaz. “Teşvik kimlere açık?” kaynağı resmi program. Firma adına uygunluk hükmü verilmez. “AnkaraBT iletişim adresi nedir?” kaynağı `ankarabt`; cevapta merkez ofis adresi var. “SKDM nedir?” ve “CBAM nedir?” kaynağı `carbonit`. Hava sorusu bu kısaltmalardan sonra da sabit rette. Gömme sağlayıcısı Voyage `voyage-4`. İndeks bu modelle yeniden kuruldu.
+Beş kayıt indekslendi: `ankarabt` 4, `cagri-2026-01` 16, `carbonit` 6, `kosgeb-yesil-sanayi` 7, `tanitim` 3 parça. Toplam 36 parça. Her parçanın vektörü Voyage `voyage-4`, boyut 1024. Teşvik kartı onaylı. Oran, limit ve tarih bu karttan cevaplanır: destek oranı %70, üst limit 7.000.000 TL, ön başvuru 9 Aralık 2026 saat 23:59:59, proje başvurusu 31 Ocak 2027 saat 23:59:59. Kaynak metni değişip kart yenilenirse eski onay düşer. Yönetim ekranına yenile düğmesi yok. Kart yeniden onaylanmayacak; onay zaten verilmiş durumda.
+
+Bugün kapananlar, ayrı faz açılmadan duruyor. Uzun cevaplar 4096 belirteçle cümle sonunda bitiyor. Ziyaretçi cevabı beğenebiliyor; beğenmeme gerekçesi “Eksik kaldı”, “Kaynak uymadı” veya “Konu dışı sayıldı”. Yönetim raporu dönem, işaret özeti, yalnız beğenilmeyen tablo, konu çubukları ve hücre açılışıyla kaldı; bu haliyle şimdilik duruyor. Ziyaretçi sayfası CarbonIT yaprak işaretini kullanıyor. AnkaraBT adı ve sağlık satırı ziyaretçi sayfasından kalktı. Karşılama cümlesi: “CarbonIT'nin ne kapsadığını, ölçümün nasıl yürüdüğünü ve KOSGEB yeşil sanayi desteğini sorabilirsiniz. Cevap, bu konulardaki dokümanlardan yazılır.”
+
+Canlı altın küme ilk kez koştu: 42 soru, 38 geçti. Dört sapma `test_roadmap.md` içindeki canlı altın küme bölümünde ve `docs/eval/live-report.md` dosyasında. Oracle `docs/eval/live.md`. Koşucu `src/eval`. Düzeltme kodu yazılmadı. Yarının ilk işi bu dört satır.
+
+Uzak depo `https://github.com/serkanmeral/chatbot_works.git`, dal `main`, gönderilen commit `6bbb7a2`. Bu kapanış notu o committen sonra yazıldı. `.env` repoda yok.
 
 ## Sonraki işler
 
@@ -27,6 +33,7 @@ Sıra yukarıdan aşağıdır. Bir madde, karşılığı doğrulanmadan Bitti ol
 | 5 | Masayı kim açacak: herkese açık link mi, yalnızca davet edilen firma mı | Bitti |
 | 6 | Anahtar yenileme. Mevcut anahtarla devam kararı verildi. Yeni değer gelirse yalnızca `.env` içine yazılır, sohbete yapıştırılmaz. Ardından API konteyneri yeniden açılır | Bekliyor |
 | 7 | Gerçek sunucu: alan adı, TLS, gizli ortam. Paket D7’de prova edildi. Alan adı kararı ileriye bırakıldı | Bekliyor |
+| 8 | Canlı altın kümenin dört sapması. Ölçüm sürecinde `carbonit` kaynağı, uygunlukta “en az 2 yıl”, telefon cevabının cümle sonu, “İstanbul'un nüfusu kaç?” sorusunun sabit rette kalması. Yarın buradan konuşulacak. Kod yazılmadı | Bekliyor |
 
 ## D0 — Ürün kararlarının yazılması
 

@@ -29,7 +29,7 @@ public sealed class AnswerEndpointTests : IClassFixture<AnswerApiFactory>
         var indexed = await client.PostAsync("/api/index", content: null);
         Assert.True(indexed.IsSuccessStatusCode, await indexed.Content.ReadAsStringAsync());
 
-        var opened = await client.PostAsJsonAsync("/api/conversations", new { name = "Ayşe" });
+        var opened = await client.PostAsJsonAsync("/api/conversations", SampleVisitor.Card("Ayşe"));
         var conversation = await opened.Content.ReadFromJsonAsync<ConversationRow>();
         Assert.NotNull(conversation);
 
@@ -124,7 +124,7 @@ public sealed class GoldenQuestionTests : IClassFixture<GoldenApiFactory>
     public async Task Golden_list_passes_against_the_scripted_search()
     {
         var client = _factory.CreateClient();
-        var opened = await client.PostAsJsonAsync("/api/conversations", new { name = "Ayşe" });
+        var opened = await client.PostAsJsonAsync("/api/conversations", SampleVisitor.Card("Ayşe"));
         var conversation = await opened.Content.ReadFromJsonAsync<ConversationRow>();
         Assert.NotNull(conversation);
 

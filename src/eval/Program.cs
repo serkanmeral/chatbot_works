@@ -25,7 +25,10 @@ using (var health = await http.GetAsync("health"))
     }
 }
 
-var opened = await http.PostAsJsonAsync("api/conversations", new { name = "Altın küme" }, json);
+var opened = await http.PostAsJsonAsync(
+    "api/conversations",
+    new { name = "Altın küme", company = "Örnek Sanayi", phone = "05320000000", email = "altin@firma.test" },
+    json);
 opened.EnsureSuccessStatusCode();
 var conversation = await opened.Content.ReadFromJsonAsync<ConversationBody>(json);
 if (conversation is null)

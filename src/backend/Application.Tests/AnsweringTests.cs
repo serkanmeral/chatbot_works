@@ -104,6 +104,62 @@ public sealed class AnsweringTests
     }
 
     [Fact]
+    public void Pre_application_when_question_also_searches_basvuru()
+    {
+        var tokens = SearchTokens.For("Ön kayıt başvurusu ne zaman?");
+
+        Assert.Contains("başvuru", tokens);
+        Assert.Contains("kayıt", tokens);
+        Assert.DoesNotContain("başvuru", SearchTokens.For("Ön kayıt nedir?"));
+    }
+
+    [Fact]
+    public async Task Pre_application_when_question_keeps_the_calendar_and_drops_the_rate()
+    {
+        var composer = new RecordingComposer("Ön başvuru 16 Kasım 2026 ile 9 Aralık 2026 arasındadır.");
+        var answerer = Answerer(
+            new FixedSearch(
+            [
+                new Passage(
+                    "cagri-2026-01",
+                    "Ön Başvuru 16 Kasım 2026 - 9 Aralık 2026 (23:59:59). Destek Oranı % 70. Üst limit 7.000.000 TL."),
+            ]),
+            composer);
+
+        var answer = await answerer.AnswerAsync("Ön kayıt başvurusu ne zaman?", CancellationToken.None);
+
+        var body = Assert.Single(composer.Seen).Body;
+        Assert.Contains("16 Kasım 2026", body);
+        Assert.Contains("9 Aralık 2026", body);
+        Assert.Contains("23:59:59", body);
+        Assert.DoesNotContain("%", body);
+        Assert.DoesNotContain("7.000.000", body);
+        Assert.Equal(TopicLabel.ApplicationSteps, answer.Topic);
+        Assert.Equal("cagri-2026-01", Assert.Single(answer.Sources).Code);
+    }
+
+    [Fact]
+    public async Task Pre_application_how_question_still_loses_the_calendar()
+    {
+        var composer = new RecordingComposer("Sistem üzerinden yapılır.");
+        var answerer = Answerer(
+            new FixedSearch(
+            [
+                new Passage(
+                    "cagri-2026-01",
+                    "Ön başvuru Sistem üzerinden yapılır. Takvim 9 Aralık 2026 saat 23:59:59."),
+            ]),
+            composer);
+
+        await answerer.AnswerAsync("Ön başvuru nasıl olur?", CancellationToken.None);
+
+        var body = Assert.Single(composer.Seen).Body;
+        Assert.DoesNotContain("Aralık 2026", body);
+        Assert.DoesNotContain("23:59:59", body);
+        Assert.Contains("Ön başvuru Sistem üzerinden yapılır.", body);
+    }
+
+    [Fact]
     public async Task Application_answer_does_not_receive_call_dates_or_rates()
     {
         var composer = new RecordingComposer("iki aşama");

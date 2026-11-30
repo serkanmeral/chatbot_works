@@ -62,6 +62,9 @@ public static class AdminEndpoints
             return Results.Ok(rows.Select(row => new ReactionRow(
                 row.Id,
                 row.Name,
+                row.Company,
+                row.Phone,
+                row.Email,
                 row.Question,
                 row.Topic,
                 row.Scope,
@@ -93,6 +96,9 @@ public static class AdminEndpoints
             return Results.Ok(rows.Select(row => new QuestionRow(
                 row.Id,
                 row.Name,
+                row.Company,
+                row.Phone,
+                row.Email,
                 row.Question,
                 row.Answer,
                 row.Mark,
@@ -158,6 +164,9 @@ public sealed record SessionResponse(bool Accepted);
 public sealed record ReactionRow(
     Guid Id,
     string Name,
+    string Company,
+    string Phone,
+    string Email,
     string Question,
     string? Topic,
     string? Scope,
@@ -169,6 +178,9 @@ public sealed record ReactionRow(
 public sealed record QuestionRow(
     Guid Id,
     string Name,
+    string Company,
+    string Phone,
+    string Email,
     string Question,
     string? Answer,
     string? Mark,

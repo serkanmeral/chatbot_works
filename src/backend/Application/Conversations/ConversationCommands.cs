@@ -15,20 +15,31 @@ public sealed class OpenConversation
         _clock = clock;
     }
 
-    public async Task<OpenConversationResult> HandleAsync(string? name, CancellationToken cancellationToken)
+    public async Task<OpenConversationResult> HandleAsync(
+        string? name,
+        string? company,
+        string? phone,
+        string? email,
+        CancellationToken cancellationToken)
     {
         Conversation conversation;
         try
         {
-            conversation = Conversation.Open(name, _clock.UtcNow);
+            conversation = Conversation.Open(name, company, phone, email, _clock.UtcNow);
         }
-        catch (VisitorNameRequiredException)
+        catch (VisitorIdentityRejectedException)
         {
             return new OpenConversationResult.NameRequired();
         }
 
         await _repository.AddAsync(conversation, cancellationToken);
-        return new OpenConversationResult.Opened(conversation.Id, conversation.VisitorName, conversation.OpenedAt);
+        return new OpenConversationResult.Opened(
+            conversation.Id,
+            conversation.VisitorName,
+            conversation.Company,
+            conversation.Phone,
+            conversation.Email,
+            conversation.OpenedAt);
     }
 }
 
@@ -38,7 +49,13 @@ public abstract record OpenConversationResult
     {
     }
 
-    public sealed record Opened(Guid Id, string Name, DateTimeOffset OpenedAt) : OpenConversationResult;
+    public sealed record Opened(
+        Guid Id,
+        string Name,
+        string Company,
+        string Phone,
+        string Email,
+        DateTimeOffset OpenedAt) : OpenConversationResult;
 
     public sealed record NameRequired : OpenConversationResult;
 }
@@ -201,11 +218,25 @@ public sealed class GetConversation
                 question.Reason))
             .ToArray();
 
-        return new ConversationDetails(conversation.Id, conversation.VisitorName, conversation.OpenedAt, questions);
+        return new ConversationDetails(
+            conversation.Id,
+            conversation.VisitorName,
+            conversation.Company,
+            conversation.Phone,
+            conversation.Email,
+            conversation.OpenedAt,
+            questions);
     }
 }
 
-public sealed record ConversationDetails(Guid Id, string Name, DateTimeOffset OpenedAt, IReadOnlyList<QuestionDetails> Questions);
+public sealed record ConversationDetails(
+    Guid Id,
+    string Name,
+    string Company,
+    string Phone,
+    string Email,
+    DateTimeOffset OpenedAt,
+    IReadOnlyList<QuestionDetails> Questions);
 
 public sealed record QuestionDetails(
     Guid Id,

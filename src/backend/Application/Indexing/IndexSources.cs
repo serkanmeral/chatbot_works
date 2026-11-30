@@ -9,6 +9,7 @@ public static class SourceRegistryParser
     {
         ["Eğitim anlatımı"] = "tanitim",
         ["Çağrı"] = "cagri",
+        ["Çağrı eki"] = "cagri_eki",
         ["Resmi program"] = "resmi_program",
         ["Ürün"] = "urun",
         ["Kurum kimliği"] = "kurum",

@@ -15,8 +15,8 @@ Yardım masası, firma temsilcisinin bu iki konudaki sorusunu yanıtlar. Cevap, 
 - Cevap yalnızca `docs/resources.md` içindeki kayıtlardan ve onaylanmış teşvik kartından yazılır. Kaynak (doküman adı veya adres) cevapla birlikte gösterilir. Ürün sorusu `carbonit` kaydına, kurum kimliği `ankarabt` kaydına, oran ve tarih onaylı karta düşer.
 - İndeks soruyu karşılamıyorsa model kendi bilgisinden cevap üretmez. Ekranda sabit bir kapsam dışı metin gösterilir: masanın konusu CarbonIT ve karbon ölçümü için KOSGEB teşviğidir.
 - Kapsam dışı soru da kayda geçer.
-- Kişi adını girmeden sohbet açılmaz. Ad, hesap veya kimlik doğrulaması değildir; soru kaydının kime ait olduğunu tutar.
-- Her soru ayrı satırdır: ad, soru metni, zaman, kapsam (kaynaklı / kapsam dışı), konu etiketi, kullanılan kaynaklar.
+- Sohbet, ad soyad, firma, telefon ve e-posta yazılmadan açılmaz. Bu bir hesap değildir; doğrulama postası gitmez ve yönetim yetkisi vermez.
+- Her soru ayrı satırdır: ad, soru metni, zaman, kapsam (kaynaklı / kapsam dışı), konu etiketi, kullanılan kaynaklar, cevap metni. Ziyaretçi cevabı “Beğenildi” veya “Beğenilmedi” diye işaretleyebilir. Beğenmeme gerekçesi “Eksik kaldı”, “Kaynak uymadı” veya “Konu dışı sayıldı”dır. İşaret modeli yeniden eğitmez. Toplamlar ziyaretçiye gösterilmez.
 - Konu etiketi kapalı listedendir: ürün kapsamı, ölçüm süreci, teşvik koşulları, destek oranı ve limit, başvuru adımları, kapsam dışı, diğer.
 - Teşvik oranı, limit ve tarih, onaylanmamış serbest metinden okunmaz. Bu alanlar teşvik kartındadır; kart onaylanmadan bot bu sayıları kullanmaz.
 - Bot firma adına teşvik uygunluğu hükmü vermez, başvuru doldurmaz, fiyat üretmez.
@@ -73,7 +73,7 @@ Kurumsal SSO bu sürümde yoktur. Operatör sayısı artarsa kişi başı hesap 
 ### Veri (kavramsal)
 
 - `conversations` — ad, açılış zamanı
-- `questions` — konuşma, soru metni, zaman, kapsam, konu etiketi, kullanılan kaynaklar
+- `questions` — konuşma, soru metni, zaman, kapsam, konu etiketi, kullanılan kaynaklar, cevap, işaret, gerekçe
 - `messages` — kullanıcı ve asistan metni (ekranda geçmiş için)
 - `sources` — kod, tür (`tanitim`, `cagri`, `resmi_program`, `urun`, `kurum`), başlık, adres veya dosya, çekilme zamanı, içerik özeti
 - `chunks` — kaynak, metin, vektör
@@ -89,10 +89,12 @@ Chatbot/
 │   ├── test_roadmap.md
 │   ├── deployment.md             ← sunucu, disk, yedek, önceki etiket
 │   ├── resources.md              ← indeks kayıtları, anahtar yok
+│   ├── eval/                     ← sahte tur, canlı altın küme, tur sonucu
 │   ├── AnkaraBT KOSGEB Yeşil Sanayi Destek Tanıtım Dokümanı.pdf
 │   └── Sanayide_Temiz_ve_Döngüsel_Ekonomi_Proje_Teklif_Çağrısı.pdf
 ├── src/
 │   ├── backend/                  ← .NET çözümü: Domain, Application, Infrastructure, Api
+│   ├── eval/                     ← canlı altın küme koşucusu
 │   └── ui/                       ← Next.js
 ├── deploy/
 │   ├── compose.yml               ← yerel Docker Desktop
@@ -115,10 +117,13 @@ Yerel iskelette kod değişince imaj yeniden derlenir. Sunucuda aynı imajlar et
 | Kaynaklar | `docs/resources.md`. İki eğitim PDF’i, KOSGEB program sayfası, carbonit.com.tr, ankarabt.com/tr |
 | Model | Claude `claude-sonnet-5-5`, adres `https://api.anthropic.com/v1`. Anahtar yalnızca API konteynerinde |
 | Gömme | Voyage `voyage-4`, adres `https://api.voyageai.com/v1`. Anahtar `LLM_EMBEDDING_API_KEY`. Sohbet anahtarından ayrıdır. Yönetim ekranı bu anahtarı değiştirmez |
-| Ziyaretçi | Herkese açık link. Zorunlu ad. Hesap ve davet adımı yok. Yönetim yetkisi vermez |
+| Ziyaretçi | Herkese açık link. Zorunlu ad soyad, firma, telefon ve e-posta. Hesap ve davet adımı yok. Yönetim yetkisi vermez |
 | Yönetim | Aynı Next.js uygulamasında `/admin`. Ayrı uygulama yok |
 | Yönetim girişi | Tek operatör parolası, `HttpOnly` oturum çerezi. Uçlar çerezsiz reddedilir |
-| Rapor | Soru satırı ve kapalı konu listesi. Yönetim oturumuyla açılır |
+| Rapor | Dönem bir kez seçilir. İşaret özeti, yalnız beğenilmeyen cevaplar, konu çubukları ve hücredeki soru listesi. Yönetim oturumuyla açılır. Bu hali 29 Kasım 2026 gecesi bırakıldı |
+| Cevap işareti | Beğenildi veya Beğenilmedi. Beğenmeme üç gerekçeden birini ister |
+| Karşılama | CarbonIT yaprak işareti. AnkaraBT adı ve sağlık satırı ziyaretçi sayfasında yok |
+| Depo | `https://github.com/serkanmeral/chatbot_works.git`, dal `main`. `.env` repoda yok |
 | Kart yenileme | Ekranda yenile düğmesi yok. Kaynak değişince kart yönetim oturumuyla yeniden kurulur. Özet değişirse onay düşer |
 | Yerel ortam | Docker Desktop, Compose v2 |
 | Sunucu | Aynı imajlar, tek sunucuda Compose. Caddy paketi D7’de prova edildi. Alan adı ve TLS gerçek sunucuda |

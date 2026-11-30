@@ -8,13 +8,13 @@ public static class ConversationEndpoints
     {
         app.MapPost("/api/conversations", async (OpenConversationRequest request, OpenConversation command, CancellationToken cancellationToken) =>
         {
-            var result = await command.HandleAsync(request.Name, cancellationToken);
+            var result = await command.HandleAsync(request.Name, request.Company, request.Phone, request.Email, cancellationToken);
             return result switch
             {
                 OpenConversationResult.Opened opened => Results.Created(
                     $"/api/conversations/{opened.Id}",
-                    new ConversationResponse(opened.Id, opened.Name, opened.OpenedAt, [])),
-                _ => Results.BadRequest(new ErrorResponse("Ad gerekli.")),
+                    new ConversationResponse(opened.Id, opened.Name, opened.Company, opened.Phone, opened.Email, opened.OpenedAt, [])),
+                _ => Results.BadRequest(new ErrorResponse("Ad, firma, telefon ve e-posta gerekli.")),
             };
         });
 
@@ -82,11 +82,18 @@ public static class ConversationEndpoints
                 question.Reason))
             .ToArray();
 
-        return new ConversationResponse(conversation.Id, conversation.Name, conversation.OpenedAt, questions);
+        return new ConversationResponse(
+            conversation.Id,
+            conversation.Name,
+            conversation.Company,
+            conversation.Phone,
+            conversation.Email,
+            conversation.OpenedAt,
+            questions);
     }
 }
 
-public sealed record OpenConversationRequest(string? Name);
+public sealed record OpenConversationRequest(string? Name, string? Company, string? Phone, string? Email);
 
 public sealed record AskQuestionRequest(string? Text);
 
@@ -96,7 +103,14 @@ public sealed record ReactionResponse(Guid Id, string Mark, string? Reason);
 
 public sealed record ErrorResponse(string Error);
 
-public sealed record ConversationResponse(Guid Id, string Name, DateTimeOffset OpenedAt, IReadOnlyList<QuestionResponse> Questions);
+public sealed record ConversationResponse(
+    Guid Id,
+    string Name,
+    string Company,
+    string Phone,
+    string Email,
+    DateTimeOffset OpenedAt,
+    IReadOnlyList<QuestionResponse> Questions);
 
 public sealed record SourceResponse(string Code, string Title);
 

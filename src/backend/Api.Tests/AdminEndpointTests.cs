@@ -27,7 +27,7 @@ public sealed class AdminEndpointTests : IClassFixture<AdminApiFactory>
     public async Task Closed_routes_reject_a_visitor_and_a_wrong_password_writes_no_cookie()
     {
         var visitor = _factory.CreateClient();
-        var opened = await visitor.PostAsJsonAsync("/api/conversations", new { name = "Ayşe" });
+        var opened = await visitor.PostAsJsonAsync("/api/conversations", SampleVisitor.Card("Ayşe"));
         Assert.Equal(HttpStatusCode.Created, opened.StatusCode);
 
         var report = await visitor.GetAsync("/api/admin/report?from=2020-01-01&to=2100-01-01");
@@ -89,7 +89,7 @@ public sealed class AdminEndpointTests : IClassFixture<AdminApiFactory>
         }
 
         var visitor = _factory.CreateClient();
-        var opened = await visitor.PostAsJsonAsync("/api/conversations", new { name = "Ayşe" });
+        var opened = await visitor.PostAsJsonAsync("/api/conversations", SampleVisitor.Card("Ayşe"));
         var conversation = await opened.Content.ReadFromJsonAsync<ConversationRow>();
         Assert.NotNull(conversation);
         await Ask(visitor, conversation.Id, "ISO nedir?");
@@ -138,7 +138,7 @@ public sealed class AdminEndpointTests : IClassFixture<AdminApiFactory>
     public async Task A_marked_answer_appears_in_the_period_list()
     {
         var visitor = _factory.CreateClient();
-        var opened = await visitor.PostAsJsonAsync("/api/conversations", new { name = "Deniz Kaya" });
+        var opened = await visitor.PostAsJsonAsync("/api/conversations", SampleVisitor.Card("Deniz Kaya"));
         var conversation = await opened.Content.ReadFromJsonAsync<ConversationRow>();
         Assert.NotNull(conversation);
         var asked = await visitor.PostAsJsonAsync(
@@ -176,7 +176,7 @@ public sealed class AdminEndpointTests : IClassFixture<AdminApiFactory>
         }
 
         var visitor = _factory.CreateClient();
-        var opened = await visitor.PostAsJsonAsync("/api/conversations", new { name = "Deniz Kaya" });
+        var opened = await visitor.PostAsJsonAsync("/api/conversations", SampleVisitor.Card("Deniz Kaya"));
         var conversation = await opened.Content.ReadFromJsonAsync<ConversationRow>();
         Assert.NotNull(conversation);
         await Ask(visitor, conversation.Id, "ISO nedir?");

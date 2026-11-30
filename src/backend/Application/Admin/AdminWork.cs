@@ -98,6 +98,9 @@ public sealed class TopicReport
 public sealed record ReactionLine(
     Guid Id,
     string Name,
+    string Company,
+    string Phone,
+    string Email,
     string Question,
     string? Topic,
     string? Scope,
@@ -137,6 +140,9 @@ public sealed class ReactionReport
 public sealed record QuestionLine(
     Guid Id,
     string Name,
+    string Company,
+    string Phone,
+    string Email,
     string Question,
     string? Answer,
     string? Mark,

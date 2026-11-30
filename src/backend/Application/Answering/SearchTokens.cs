@@ -49,6 +49,11 @@ public static class SearchTokens
             Add(expanded, "kobi");
         }
 
+        if (QuestionSignals.AsksForPreApplicationDate(question))
+        {
+            Add(expanded, "başvuru");
+        }
+
         return expanded.ToArray();
     }
 

@@ -24,9 +24,19 @@ export const likedMark = "Beğenildi";
 export const dislikedMark = "Beğenilmedi";
 export const answerReasons = ["Eksik kaldı", "Kaynak uymadı", "Konu dışı sayıldı"] as const;
 
+export type VisitorCard = {
+  name: string;
+  company: string;
+  phone: string;
+  email: string;
+};
+
 export type HelpdeskConversation = {
   id: string;
   name: string;
+  company: string;
+  phone: string;
+  email: string;
   questions: HelpdeskQuestion[];
 };
 
@@ -35,7 +45,7 @@ type HelpdeskScreenProps = {
   error: string | null;
   pending?: string | null;
   waiting?: boolean;
-  onIdentify: (name: string) => void;
+  onIdentify: (card: VisitorCard) => void;
   onAsk: (text: string) => void;
   onRate: (questionId: string, mark: string, reason: string | null) => Promise<void> | void;
 };
@@ -96,12 +106,23 @@ export function HelpdeskScreen({
         onSubmit={(event) => {
           event.preventDefault();
           const data = new FormData(event.currentTarget);
-          onIdentify(String(data.get("name") ?? ""));
+          onIdentify({
+            name: String(data.get("name") ?? ""),
+            company: String(data.get("company") ?? ""),
+            phone: String(data.get("phone") ?? ""),
+            email: String(data.get("email") ?? ""),
+          });
         }}
       >
-        <p className="gate-line">Masaya adınızla oturun.</p>
-        <label htmlFor="visitor-name">Adınız</label>
+        <p className="gate-line">Sohbete başlamadan ad, firma, telefon ve e-posta yazın.</p>
+        <label htmlFor="visitor-name">Adınız Soyadınız</label>
         <input id="visitor-name" name="name" autoComplete="name" />
+        <label htmlFor="visitor-company">Firma Adı</label>
+        <input id="visitor-company" name="company" autoComplete="organization" />
+        <label htmlFor="visitor-phone">İletişim Numarası</label>
+        <input id="visitor-phone" name="phone" type="tel" autoComplete="tel" />
+        <label htmlFor="visitor-email">Eposta Adresiniz</label>
+        <input id="visitor-email" name="email" type="email" autoComplete="email" />
         <button type="submit">Devam</button>
         {error ? <p className="form-error">{error}</p> : null}
       </form>
@@ -110,7 +131,9 @@ export function HelpdeskScreen({
 
   return (
     <section className="thread">
-      <p className="seat">{conversation.name}</p>
+      <h1>KOSGEB Yeşil Sanayi Destek Programı - Bilgilendirme Aracı</h1>
+      <p className="thread-hint">Lütfen sormak istediğiniz soruları ilgili alana yazıp enter a basınız</p>
+      <p className="seat">{conversation.company ? `${conversation.name} · ${conversation.company}` : conversation.name}</p>
       <ul className="turns">
         {conversation.questions.map((question, index) => {
           const fresh = index === conversation.questions.length - 1;
@@ -199,7 +222,20 @@ export function HelpdeskScreen({
         }}
       >
         <label htmlFor="question-text">Sorunuz</label>
-        <textarea id="question-text" name="text" rows={2} disabled={waiting} />
+        <textarea
+          id="question-text"
+          name="text"
+          rows={2}
+          disabled={waiting}
+          onKeyDown={(event) => {
+            if (event.key !== "Enter" || event.shiftKey) {
+              return;
+            }
+
+            event.preventDefault();
+            event.currentTarget.form?.requestSubmit();
+          }}
+        />
         <button type="submit" disabled={waiting}>
           Gönder
         </button>

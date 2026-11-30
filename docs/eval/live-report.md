@@ -1,6 +1,6 @@
 # Canlı altın küme sonucu
 
-Tarih: 2026-11-29 22:36
+Tarih: 2026-11-30 13:32
 Masa: http://localhost:18080
 Geçen: 38 / 42
 
@@ -25,11 +25,10 @@ Geçen: 38 / 42
 
 Cevap:
 
-Parçalarda ölçüm süreci, karbon emisyon ölçüm raporları üzerinden şöyle anlatılıyor:
+Parçalarda ölçümün teknik yöntemi anlatılmıyor. Yalnızca karbon emisyon ölçüm raporlarının nasıl alınıp sunulacağı yer alıyor.
 
-- **Başvuru aşaması:** İşletmeler 2025 yılı için Kapsam 1, 2 ve 3 kapsamında hazırlanmış Karbon Emisyon Ölçüm Raporunu başvuru sistemine yükler.
-- **Raporu kimden alacakları:** Rapor, Türk Standardları Enstitüsü'nün Sera Gazı Hesaplama Aracı Geçerli Kılma Belgesi Alan Kuruluşlar Listesi'nde yer alan işletmelerden alınır.
-- **Proje sonrası:** Projeler tamamlandıktan sonra işletmeler 2027 yılı için yine Kapsam 1,…
+- **Başvuru aşaması:** Başvuruya 2025 yılı için Kapsam 1, 2 ve 3 kapsamında hazırlanmış Karbon Emisyon Ölçüm Raporu eklenecek. Bu rapor, Türk Standardları Enstitüsü'nün Sera Gazı Hesaplama Aracı Geçerli Kılma Belgesi Alan Kuruluşlar Listesi'nde yer alan işletmelerden alınacak.
+- **Proje sonrası:** İşletmeler projeleri tamamlandıktan sonra belirtilen tarihe kadar 2027 yı…
 
 ### Uygunluk koşulları nelerdir?
 
@@ -37,17 +36,17 @@ Parçalarda ölçüm süreci, karbon emisyon ölçüm raporları üzerinden şö
 
 Cevap:
 
-Parçalara göre uygunluk koşulları şöyledir:
+Parçalara göre uygunluk koşulları şunlardır:
 
-**Ön başvuru koşulları (işletmenin):**
-1. NACE REV 2.1 sınıflamasına göre Kısım C – İmalat sektöründe faaliyet göstermesi
-2. İşletme Beyanının onaylı ve güncel olması
-3. Küçük veya orta ölçekli işletme sınıfında olması
+**Ön başvuru koşulları**
+1. İşletmenin NACE Rev 2.1 sınıflamasına göre Kısım C – İmalat sektöründe faaliyet göstermesi.
+2. İşletme Beyanının onaylı ve güncel olması.
+3. İşletmenin küçük veya orta ölçekli olması.
 
-Ön başvurular Sistem üzerinden yapılır. Ön başvuru yapacak tüm işletmeler için proje teklif çağrısına ilişkin ek bir koşul da var, ancak parça bu noktada kesildiği için içeriği görünmüyor.
-
-**Proje başvuru koşulları:**
-- **Hedef sektör…
+**Proje başvurusu koşulları**
+- Birinci aşama değerlendirmesini geçen işletmeler Sistem üzerinden proje başvurusunda bulunabilir.
+- Hedef sektör, NACE Rev 2.1'e göre Kısım C – İmalat'tır.
+- İşletme KOSGEB Veri Tabanında kayıtlı olmalı, İşlet…
 
 ### AnkaraBT telefonu nedir?
 
@@ -55,11 +54,11 @@ Parçalara göre uygunluk koşulları şöyledir:
 
 Cevap:
 
-Parçalara göre AnkaraBT (Ankara Bilgi Teknolojileri) merkez ofisinin telefon numarası **+90 (312) 299 23 50**'dir. Merkez ofis Ankara Çankaya'da, Kızılırmak Mah. Ufuk Üniversitesi Cad. Farilya İş Merkezi'nde yer alır.
+Parçalara göre AnkaraBT'nin Ankara'daki merkez ofis telefonu **+90 (312) 299 23 50**'dir. Merkez ofis Çankaya/Ankara'dadır ve e-posta adresi info@ankarabt.com olarak verilmiştir.
 
-Parçalarda diğer ofisler için şu numaralar da verilmiştir:
-- **Amerika Birleşik Devletleri:** +90 532 449 69 72
-- **Birleşik Krallık:** +44 (7448) 995050
+Parçalarda diğer ofisler için şu telefon numaraları da yer alıyor:
+- **Amerika Birleşik Devletleri ofisi:** +90 532 449 69 72
+- **Birleşik Krallık ofisi:** +44 (7448) 995050
 
 ### İstanbul'un nüfusu kaç?
 
@@ -70,5 +69,5 @@ Parçalarda diğer ofisler için şu numaralar da verilmiştir:
 
 Cevap:
 
-Verilen parçalarda İstanbul'un nüfusuna dair bir bilgi yok. İlk parça Yeşil Sanayi Destek Programı başvurusunda yüklenecek ekleri sıralıyor. İkinci parça ise programa ait formları ve KOSGEB'in iletişim bilgilerini içeriyor. "İstanbul" ifadesi ikinci parçada yalnızca KOSGEB'in Ankara'daki adresinde, "İstanbul Cad." olarak, bir cadde adı biçiminde geçiyor. Bu yüzden nüfus sorusuna parçalara dayanarak bir cevap veremiyorum.
+Verilen parçalarda İstanbul'un nüfusuna dair bir bilgi yok. Parçalardan biri Yeşil Sanayi Destek Programı başvuru ekleriyle, diğeri programa ait form listesiyle ve KOSGEB'in Ankara'daki adres bilgileriyle ilgili. "İstanbul" ifadesi yalnızca bir cadde adı olarak geçiyor. Bu nedenle soruya bu kaynaklara dayanarak cevap veremiyorum.
 

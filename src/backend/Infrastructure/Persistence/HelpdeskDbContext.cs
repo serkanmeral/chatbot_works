@@ -35,6 +35,9 @@ public sealed class HelpdeskDbContext : DbContext
         conversation.HasKey(item => item.Id);
         conversation.Property(item => item.Id).ValueGeneratedNever();
         conversation.Property(item => item.VisitorName).HasColumnName("name").IsRequired();
+        conversation.Property(item => item.Company).HasColumnName("company").IsRequired().HasDefaultValue("");
+        conversation.Property(item => item.Phone).HasColumnName("phone").IsRequired().HasDefaultValue("");
+        conversation.Property(item => item.Email).HasColumnName("email").IsRequired().HasDefaultValue("");
         conversation.Property(item => item.OpenedAt).HasColumnName("opened_at");
         conversation.HasMany(item => item.Questions)
             .WithOne()

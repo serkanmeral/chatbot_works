@@ -91,6 +91,9 @@ describe("AdminScreen", () => {
           {
             id: "q",
             name: "Deniz Kaya",
+            company: "Örnek Sanayi",
+            phone: "05320000000",
+            email: "deniz@firma.test",
             question: "Firmayı tanıtır mısın?",
             topic: "diğer",
             scope: "kaynaklı",
@@ -102,6 +105,9 @@ describe("AdminScreen", () => {
           {
             id: "liked",
             name: "Ayşe",
+            company: "Örnek Sanayi",
+            phone: "05321111111",
+            email: "ayse@firma.test",
             question: "Beğenilen soru",
             topic: "ürün kapsamı",
             scope: "kaynaklı",
@@ -119,6 +125,9 @@ describe("AdminScreen", () => {
     expect(summary.textContent).toContain("1 Eksik kaldı");
     const table = screen.getByRole("table", { name: "Beğenilmeyen cevaplar" });
     expect(table.textContent).toContain("Deniz Kaya");
+    expect(table.textContent).toContain("Örnek Sanayi");
+    expect(table.textContent).toContain("05320000000");
+    expect(table.textContent).toContain("deniz@firma.test");
     expect(table.textContent).toContain("Firmayı tanıtır mısın?");
     expect(table.textContent).toContain("Eksik kaldı");
     expect(table.textContent).toContain("AnkaraBT, Tanıtım dokümanı");
@@ -136,6 +145,9 @@ describe("AdminScreen", () => {
           {
             id: "q",
             name: "Deniz Kaya",
+            company: "Örnek Sanayi",
+            phone: "05320000000",
+            email: "deniz@firma.test",
             question: "ISO nedir?",
             answer: "Bu masanın konusu CarbonIT ve karbon ölçümü için KOSGEB teşviğidir.",
             mark: null,
@@ -147,6 +159,7 @@ describe("AdminScreen", () => {
     );
 
     expect(screen.getByRole("button", { name: "1 kapsam dışı" }).getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByText("Deniz Kaya · Örnek Sanayi · 05320000000 · deniz@firma.test")).toBeTruthy();
     expect(screen.getByText("ISO nedir?")).toBeTruthy();
     expect(screen.getByText("Bu masanın konusu CarbonIT ve karbon ölçümü için KOSGEB teşviğidir.")).toBeTruthy();
   });

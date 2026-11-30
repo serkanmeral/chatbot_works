@@ -7,6 +7,9 @@ export type ReportLine = {
 export type ReactionRow = {
   id: string;
   name: string;
+  company: string;
+  phone: string;
+  email: string;
   question: string;
   topic: string | null;
   scope: string | null;
@@ -19,6 +22,9 @@ export type ReactionRow = {
 export type QuestionDetail = {
   id: string;
   name: string;
+  company: string;
+  phone: string;
+  email: string;
   question: string;
   answer: string | null;
   mark: string | null;
@@ -187,6 +193,9 @@ function Attention({ reactions }: { reactions: ReactionRow[] }) {
           <thead>
             <tr>
               <th>Ad</th>
+              <th>Firma</th>
+              <th>Telefon</th>
+              <th>E-posta</th>
               <th>Soru</th>
               <th>Gerekçe</th>
               <th>Konu</th>
@@ -197,6 +206,9 @@ function Attention({ reactions }: { reactions: ReactionRow[] }) {
             {disliked.map((row) => (
               <tr key={row.id}>
                 <td>{row.name}</td>
+                <td>{row.company}</td>
+                <td>{row.phone}</td>
+                <td>{row.email}</td>
                 <td>{row.question}</td>
                 <td>{row.reason ?? ""}</td>
                 <td>{row.topic ?? ""}</td>
@@ -286,7 +298,7 @@ function Topics({
           {!opening && questions.length === 0 ? <p className="hint">Bu hücrede soru yok.</p> : null}
           {questions.map((item) => (
             <article key={item.id}>
-              <p className="who">{item.name}</p>
+              <p className="who">{[item.name, item.company, item.phone, item.email].filter(Boolean).join(" · ")}</p>
               <h3>{item.question}</h3>
               {item.answer ? <p className="sheet-answer">{item.answer}</p> : null}
               {item.mark ? (

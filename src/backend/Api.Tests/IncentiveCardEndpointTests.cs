@@ -51,7 +51,7 @@ public sealed class IncentiveCardEndpointTests : IClassFixture<IncentiveCardApiF
                 Assert.False(stored.IsApproved);
             }
 
-            var opened = await client.PostAsJsonAsync("/api/conversations", new { name = "Ayşe" });
+            var opened = await client.PostAsJsonAsync("/api/conversations", SampleVisitor.Card("Ayşe"));
             var conversation = await opened.Content.ReadFromJsonAsync<ConversationRow>();
             Assert.NotNull(conversation);
             var before = await Ask(client, conversation.Id);

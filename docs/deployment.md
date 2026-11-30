@@ -4,6 +4,8 @@ Yerel masa `deploy/compose.yml` ile çalışır. Sunucu profili `deploy/compose.
 
 Yerel profil ile sunucu profili `chatbot_pg` ve `chatbot_secrets` volume’larını paylaşır. İkisi aynı anda açılmaz. Bu makinede volume’lar yerel profil adına açıldığı için Compose bir uyarı yazar; disk yine bağlanır. Sunucuda volume’u profil kendisi açar.
 
+AbtAppServer üzerindeki ilk kurulum MonitraNG’den ayrıdır. Dizin, port ve doğrulama `docs/server/abtappserver.md` içindedir. Alan adı ve TLS hâlâ açıktır.
+
 ## Gizli ortam
 
 Değerler imaja yazılmaz. Repo kökündeki `.env` yalnız API konteynerine verilir. İçinde `LLM_API_KEY`, `LLM_BASE_URL`, `LLM_CHAT_MODEL`, `LLM_EMBEDDING_API_KEY`, `LLM_EMBEDDING_BASE_URL`, `LLM_EMBEDDING_MODEL` ve `ADMIN_PASSWORD` durur. Gömme anahtarı sohbet anahtarından ayrıdır ve `chatbot_secrets` dosyasına yazılmaz.

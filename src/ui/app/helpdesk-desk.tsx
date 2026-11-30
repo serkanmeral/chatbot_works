@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { HelpdeskScreen, type HelpdeskConversation, type HelpdeskQuestion } from "./helpdesk-screen";
+import { HelpdeskScreen, type HelpdeskConversation, type HelpdeskQuestion, type VisitorCard } from "./helpdesk-screen";
 
 const storageKey = "carbonit.conversationId";
 
@@ -11,6 +11,11 @@ export function HelpdeskDesk() {
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState<string | null>(null);
   const [waiting, setWaiting] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("desk-open", conversation !== null);
+    return () => document.documentElement.classList.remove("desk-open");
+  }, [conversation]);
 
   useEffect(() => {
     const savedId = sessionStorage.getItem(storageKey);
@@ -31,16 +36,16 @@ export function HelpdeskDesk() {
       .finally(() => setReady(true));
   }, []);
 
-  async function identify(name: string) {
+  async function identify(card: VisitorCard) {
     setError(null);
     const response = await fetch("/api/conversations", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ name }),
+      body: JSON.stringify(card),
     });
     const body = (await response.json()) as HelpdeskConversation & { error?: string };
     if (!response.ok) {
-      setError(body.error ?? "Ad kaydedilemedi.");
+      setError(body.error ?? "Ad, firma, telefon ve e-posta gerekli.");
       return;
     }
 

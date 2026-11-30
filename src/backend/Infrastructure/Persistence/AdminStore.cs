@@ -63,6 +63,9 @@ public sealed class ReactionList : IReactionList
             select new ReactionLine(
                 question.Id,
                 conversation.VisitorName,
+                conversation.Company,
+                conversation.Phone,
+                conversation.Email,
                 question.Text,
                 question.Topic,
                 question.Scope,
@@ -100,6 +103,9 @@ public sealed class QuestionList : IQuestionList
             select new QuestionLine(
                 question.Id,
                 conversation.VisitorName,
+                conversation.Company,
+                conversation.Phone,
+                conversation.Email,
                 question.Text,
                 question.Answer,
                 question.Mark,

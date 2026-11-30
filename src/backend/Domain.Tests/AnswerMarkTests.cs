@@ -43,7 +43,12 @@ public sealed class AnswerMarkTests
 
     private static Question Asked()
     {
-        var conversation = Conversation.Open("Ayşe", DateTimeOffset.Parse("2026-11-29T18:00:00Z"));
+        var conversation = Conversation.Open(
+            "Ayşe",
+            "Örnek Sanayi",
+            "05320000000",
+            "ornek@firma.test",
+            DateTimeOffset.Parse("2026-11-29T18:00:00Z"));
         var question = conversation.Ask("ISO 14064 nedir?", DateTimeOffset.Parse("2026-11-29T18:01:00Z"));
         question.Close(AnswerScope.Grounded, TopicLabel.Product, "ISO 14064 kapsamındadır.", ["carbonit"]);
         return question;

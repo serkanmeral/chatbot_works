@@ -45,6 +45,9 @@ public static class SourceTitles
         {
             "tanitim" => "Tanıtım dokümanı",
             "cagri-2026-01" => "2026 çağrısı",
+            "sektor-tablosu" => "Uygun bulunmayan sektörler",
+            "degerlendirme-kriterleri" => "Birinci aşama kriterleri",
+            "proje-kontrol" => "Proje kontrol tablosu",
             "kosgeb-yesil-sanayi" => "Yeşil Sanayi Destek Programı",
             "carbonit" => "CarbonIT",
             "ankarabt" => "AnkaraBT",
@@ -80,6 +83,11 @@ public static class QuestionSignals
     public static bool AsksForRuling(string question)
     {
         return Has(question, "firmamız", "firmam", "şirketimiz", "bizim firma", "miyiz", "muyuz");
+    }
+
+    public static bool AsksForPreApplicationDate(string question)
+    {
+        return Has(question, "ne zaman") && Has(question, "ön kayıt", "ön başvuru");
     }
 
     public static bool AsksForProduct(string question)
@@ -184,7 +192,7 @@ public sealed class DeskAnswerer : IDeskAnswerer
         }
 
         var found = await _search.SearchAsync(question, cancellationToken);
-        var passages = OmitCardFigures(FocusProduct(question, found));
+        var passages = OmitCardFigures(FocusProduct(question, found), QuestionSignals.AsksForPreApplicationDate(question));
         var topic = QuestionSignals.TopicFor(question, passages.Count > 0);
         if (passages.Count == 0)
         {
@@ -212,10 +220,10 @@ public sealed class DeskAnswerer : IDeskAnswerer
         }
     }
 
-    private static IReadOnlyList<Passage> OmitCardFigures(IReadOnlyList<Passage> passages)
+    private static IReadOnlyList<Passage> OmitCardFigures(IReadOnlyList<Passage> passages, bool keepCalendar)
     {
         return passages
-            .Select(passage => passage with { Body = CardFigureRedactor.Strip(passage.Body) })
+            .Select(passage => passage with { Body = CardFigureRedactor.Strip(passage.Body, keepCalendar) })
             .Where(passage => !string.IsNullOrWhiteSpace(passage.Body))
             .ToArray();
     }

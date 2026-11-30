@@ -77,6 +77,13 @@ public sealed class ChunkSearch : IChunkSearch
                 .ToList();
         }
 
+        if (QuestionSignals.AsksForPreApplicationDate(question))
+        {
+            grounded = grounded
+                .OrderByDescending(passage => CardFigureRedactor.HasCalendar(passage.Body))
+                .ToList();
+        }
+
         return grounded.Take(4).ToArray();
     }
 

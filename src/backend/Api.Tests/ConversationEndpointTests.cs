@@ -38,12 +38,17 @@ public sealed class ConversationEndpointTests : IClassFixture<HelpdeskApiFactory
     {
         var client = _factory.CreateClient();
 
-        var opened = await client.PostAsJsonAsync("/api/conversations", new { name = "  Ayşe Yılmaz  " });
+        var opened = await client.PostAsJsonAsync(
+            "/api/conversations",
+            new { name = "  Ayşe Yılmaz  ", company = " Örnek Sanayi ", phone = "+90 (532) 000-00-00", email = " ayse@ornek.test " });
         var openedBody = await opened.Content.ReadAsStringAsync();
         Assert.True(opened.StatusCode == HttpStatusCode.Created, openedBody);
         var conversation = await opened.Content.ReadFromJsonAsync<ConversationBody>();
         Assert.NotNull(conversation);
         Assert.Equal("Ayşe Yılmaz", conversation.Name);
+        Assert.Equal("Örnek Sanayi", conversation.Company);
+        Assert.Equal("+905320000000", conversation.Phone);
+        Assert.Equal("ayse@ornek.test", conversation.Email);
 
         var asked = await client.PostAsJsonAsync(
             $"/api/conversations/{conversation.Id}/questions",
@@ -71,7 +76,7 @@ public sealed class ConversationEndpointTests : IClassFixture<HelpdeskApiFactory
     public async Task A_visitor_can_change_a_dislike_into_a_like()
     {
         var client = _factory.CreateClient();
-        var opened = await client.PostAsJsonAsync("/api/conversations", new { name = "Deniz Kaya" });
+        var opened = await client.PostAsJsonAsync("/api/conversations", SampleVisitor.Card("Deniz Kaya"));
         var conversation = await opened.Content.ReadFromJsonAsync<ConversationBody>();
         Assert.NotNull(conversation);
         var asked = await client.PostAsJsonAsync(
@@ -117,7 +122,14 @@ public sealed class ConversationEndpointTests : IClassFixture<HelpdeskApiFactory
         return await db.Conversations.CountAsync();
     }
 
-    private sealed record ConversationBody(Guid Id, string Name, DateTimeOffset OpenedAt, QuestionBody[] Questions);
+    private sealed record ConversationBody(
+        Guid Id,
+        string Name,
+        string Company,
+        string Phone,
+        string Email,
+        DateTimeOffset OpenedAt,
+        QuestionBody[] Questions);
 
     private sealed record QuestionBody(
         Guid Id,

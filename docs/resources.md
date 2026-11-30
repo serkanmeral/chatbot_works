@@ -12,6 +12,9 @@ Oran, üst limit ve son başvuru tarihi serbest metinden okunmaz. Bu alanlar te�
 | --- | --- | --- | --- |
 | `tanitim` | Eğitim anlatımı | `docs/AnkaraBT KOSGEB Yeşil Sanayi Destek Tanıtım Dokümanı.pdf` | Programın firmaya AnkaraBT tarafından anlatımı |
 | `cagri-2026-01` | Çağrı | `docs/Sanayide_Temiz_ve_Döngüsel_Ekonomi_Proje_Teklif_Çağrısı.pdf` | 2026-01 çağrısının koşulları ve metni. Teşvik kartının ikinci kaynağı |
+| `sektor-tablosu` | Çağrı eki | `docs/TAB.33.00.01_Uygun_Bulunmayan_Sektor_ve_Faaliyetler.pdf` | Dünya Bankası finansmanında uygun bulunmayan sektör ve faaliyet kodları |
+| `degerlendirme-kriterleri` | Çağrı eki | `docs/TAB.33.00.02_Birinci_Asama_Degerlendirme_Kriterleri.pdf` | Birinci aşama puan göstergeleri |
+| `proje-kontrol` | Çağrı eki | `docs/TAB.33.00.03_Proje_Kontrol_Tablosu.pdf` | Proje başvurusunun kontrol listesi |
 | `kosgeb-yesil-sanayi` | Resmi program | https://kosgeb.gov.tr/site/tr/genel/destekdetay/9022/yesil-sanayi-destek-programi | Programın amacı, açık çağrı, destek unsurları. Teşvik kartının birinci kaynağı |
 | `carbonit` | Ürün | https://carbonit.com.tr/ | Ürün kapsamı, standartlar, paket adları. Fiyat üretilmez |
 | `ankarabt` | Kurum kimliği | https://www.ankarabt.com/tr/ | AnkaraBT’nin kim olduğu ve iletişim. Teşvik oranı ve CarbonIT kapsamı buradan cevaplanmaz |

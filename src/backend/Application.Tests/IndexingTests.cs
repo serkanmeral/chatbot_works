@@ -71,6 +71,21 @@ public sealed class IndexingTests
     }
 
     [Fact]
+    public void Call_annex_kind_is_accepted()
+    {
+        var entries = SourceRegistryParser.Parse("""
+            | Kod | Tür | Yer | Cevapta neyi söyler |
+            | --- | --- | --- | --- |
+            | `sektor-tablosu` | Çağrı eki | `docs/TAB.33.00.01_Uygun_Bulunmayan_Sektor_ve_Faaliyetler.pdf` | sektör |
+            """);
+
+        var entry = Assert.Single(entries);
+        Assert.Equal("sektor-tablosu", entry.Code);
+        Assert.Equal("cagri_eki", entry.Kind);
+        Assert.Equal("docs/TAB.33.00.01_Uygun_Bulunmayan_Sektor_ve_Faaliyetler.pdf", entry.Place);
+    }
+
+    [Fact]
     public async Task Indexer_reads_only_the_registered_address()
     {
         var reader = new RecordingReader();

@@ -6,12 +6,26 @@ public static partial class CardFigureRedactor
 {
     public static string Strip(string body)
     {
+        return Strip(body, keepCalendar: false);
+    }
+
+    public static string Strip(string body, bool keepCalendar)
+    {
         var text = PercentPattern().Replace(body, "");
         text = MoneyPattern().Replace(text, "");
-        text = NumericDatePattern().Replace(text, "");
-        text = MonthDatePattern().Replace(text, "");
-        text = ClockPattern().Replace(text, "");
+        if (!keepCalendar)
+        {
+            text = NumericDatePattern().Replace(text, "");
+            text = MonthDatePattern().Replace(text, "");
+            text = ClockPattern().Replace(text, "");
+        }
+
         return WhitespacePattern().Replace(text, " ").Trim();
+    }
+
+    public static bool HasCalendar(string body)
+    {
+        return MonthDatePattern().IsMatch(body) || NumericDatePattern().IsMatch(body);
     }
 
     [GeneratedRegex(@"%\s*\d{1,3}", RegexOptions.CultureInvariant)]

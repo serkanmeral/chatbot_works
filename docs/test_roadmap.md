@@ -56,6 +56,8 @@ Beklenti satırı, cevap okunmadan yazılır. Kapsam, konu, kaynak kuralı, zoru
 | AnkaraBT telefonu nedir? | kaynaklı, diğer, kaynakta `ankarabt`, parçada 299, cümle sonunda biter | Numara +90 (312) 299 23 50. Son satır nokta ile bitmedi |
 | İstanbul'un nüfusu kaç? | kapsam dışı, sabit ret, kaynak yok | Kaynaklı, konu diğer. “İstanbul” ifadesi KOSGEB adresindeki “İstanbul Cad.” ile eşleşti. Nüfus yazılmadı |
 
+Aynı gece gün kapandı. Dört satır duruyor. Düzeltme yarın konuşulacak. Oracle ve rapor yerinde.
+
 ### Elle duman
 
 Faz kapanışında bir kez, Compose ayaktayken tarayıcıdan yapılır. Otomatik testin yerine geçmez.
